@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V7Clips - CUFL Hub</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0f1f14;
+  color:white;
+  text-align:center;
+}
+header {
+  background:#1fa45b;
+  padding:20px;
+  font-size:24px;
+  font-weight:bold;
+}
+button {
+  padding:10px 15px;
+  background:#1fa45b;
+  border:none;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+  margin:5px;
+}
+input {
+  width:80%;
+  padding:8px;
+  margin:5px;
+  border-radius:5px;
+  border:none;
+}
+.container {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  padding:20px;
+}
+.stream-box {
+  background:#111;
+  border:3px solid #1fa45b;
+  min-height:140px;
+  border-radius:8px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition: transform 0.2s;
+}
+.stream-box:hover {
+  transform: scale(1.05);
+}
+.section-box {
+  background:#111;
+  border:2px dashed #1fa45b;
+  padding:20px;
+  margin:10px auto;
+  max-width:600px;
+  border-radius:8px;
+  opacity:0.7;
+}
+footer {
+  margin:20px;
+  opacity:0.7;
+}
+.dot {
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:5px;
+}
+.user a {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>V7Clips - CUFL League Hub</header>
+
+<h2>Multi-Stream Dashboard</h2>
+<input id="u1" placeholder="Stream 1 URL">
+<input id="u2" placeholder="Stream 2 URL">
+<input id="u3" placeholder="Stream 3 URL">
+<input id="u4" placeholder="Stream 4 URL">
+<br>
+<button onclick="loadStreams()">Load Streams</button>
+
+<div class="container">
+  <div class="stream-box" id="s1">Stream 1</div>
+  <div class="stream-box" id="s2">Stream 2</div>
+  <div class="stream-box" id="s3">Stream 3</div>
+  <div class="stream-box" id="s4">Stream 4</div>
+</div>
+
+<h2>Future Sections</h2>
+<div class="section-box">Section 1 (Coming Soon)</div>
+<div class="section-box">Section 2 (Coming Soon)</div>
+<div class="section-box">Section 3 (Coming Soon)</div>
+<div class="section-box">Section 4 (Coming Soon)</div>
+
+<!-- CUFL Dropdown at bottom -->
+<div style="max-width:600px;margin:20px auto;">
+  <button id="cuflToggle" onclick="toggleCUFL()" style="width:100%;text-align:left;">CUFL League ▼</button>
+  <div id="cuflDropdown" style="display:none;background:#111;border:2px solid #1fa45b;border-radius:8px;padding:10px;">
+    <input type="text" id="searchUser" placeholder="Search streamer..." onkeyup="filterUsers()" style="width:95%;margin-bottom:10px;padding:5px;border-radius:5px;border:none;">
+    <div id="userList"></div>
+  </div>
+</div>
+
+<footer>V7Clips © 2026</footer>
+
+<script>
+// Multi-stream dashboard
+function loadStreams() {
+  for(let i=1;i<=4;i++){
+    let url=document.getElementById("u"+i).value;
+    let box=document.getElementById("s"+i);
+    if(url){
+      let icon="";
+      if(url.includes("twitch")) icon="🟪 Twitch";
+      else if(url.includes("youtube")) icon="🔴 YouTube";
+      box.innerHTML=`<div>${icon}</div><button onclick="window.open('${url}','_blank')">Watch</button>`;
+    } else {
+      box.innerHTML="Stream "+i;
+    }
+  }
+}
+
+// CUFL users array
+const users=[
+  {name:"lasttru_king", platform:"youtube", url:"https://youtube.com/@lasttru_king", live:true},
+  {name:"jezmar2580", platform:"youtube", url:"https://youtube.com/@jezmar2580", live:false},
+  {name:"all_hail_zeuss", platform:"twitch", url:"https://twitch.tv/all_hail_zeuss", live:true},
+  {name:"mezy912", platform:"twitch", url:"https://twitch.tv/mezy912", live:false},
+  {name:"ajivesboi", platform:"youtube", url:"https://youtube.com/@ajivesboi", live:true},
+  {name:"ckut32", platform:"twitch", url:"https://twitch.tv/ckut32", live:false},
+  {name:"nero_vi_the_gamer", platform:"twitch", url:"https://twitch.tv/nero_vi_the_gamer", live:true},
+  {name:"slamsum", platform:"twitch", url:"https://twitch.tv/slamsum", live:false},
+  {name:"gmills175", platform:"youtube", url:"https://youtube.com/@gmills175", live:true},
+  {name:"mercysbackk", platform:"twitch", url:"https://twitch.tv/mercysbackk", live:false}
+];
+
+// Render users
+function renderUsers() {
+  const list=document.getElementById("userList");
+  list.innerHTML="";
+  users.forEach(u=>{
+    let icon=u.platform==="twitch"?"🟪 Twitch":"🔴 YouTube";
+    let dotClass=u.live?"green":"red";
+    list.innerHTML+=`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1fa45b;">
+        <div style="display:flex;align-items:center;">
+          <span class="dot ${dotClass}"></span>
+          <a href="${u.url}" target="_blank">${u.name}</a>
+        </div>
+        <span>${icon}</span>
+      </div>`;
+  });
+}
+
+// Toggle CUFL dropdown
+function toggleCUFL(){
+  const d=document.getElementById("cuflDropdown");
+  const b=document.getElementById("cuflToggle");
+  if(d.style.display==="none"){
+    d.style.display="block";
+    renderUsers();
+    b.innerText="CUFL League ▲";
+  }else{
+    d.style.display="none";
+    b.innerText="CUFL League ▼";
+  }
+}
+
+// Filter users
+function filterUsers() {
+  let input = document.getElementById("searchUser").value.toLowerCase();
+  const list=document.getElementById("userList");
+  list.innerHTML="";
+  users.forEach(u=>{
+    if(u.name.toLowerCase().includes(input)){
+      let icon=u.platform==="twitch"?"🟪 Twitch":"🔴 YouTube";
+      let dotClass=u.live?"green":"red";
+      list.innerHTML+=`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1fa45b;">
+          <div style="display:flex;align-items:center;">
+            <span class="dot ${dotClass}"></span>
+            <a href="${u.url}" target="_blank">${u.name}</a>
+          </div>
+          <span>${icon}</span>
+        </div>`;
+    }
+  });
+}
+</script>
+
+</body>
+</html>
